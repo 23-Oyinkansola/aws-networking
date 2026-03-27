@@ -1,0 +1,32 @@
+{
+  "SecurityGroup": {
+    "GroupName": "my-security-group",
+    "Description": "Security group for VPC assignment",
+    "VpcId": "aws-networking-vpc",
+    "InboundRules": [
+      {
+        "Type": "HTTP",
+        "Protocol": "TCP",
+        "Port": 80,
+        "Source": "0.0.0.0/0",
+        "Action": "Allow"
+      },
+      {
+        "Type": "SSH",
+        "Protocol": "TCP",
+        "Port": 22,
+        "Source": "0.0.0.0/0",
+        "Action": "Allow"
+      }
+    ],
+    "OutboundRules": [
+      {
+        "Type": "All Traffic",
+        "Protocol": "All",
+        "Port": "All",
+        "Destination": "0.0.0.0/0",
+        "Action": "Allow"
+      }
+    ]
+  }
+}

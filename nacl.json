@@ -1,0 +1,34 @@
+{
+  "NetworkACL": {
+    "Name": "networking-acl",
+    "VpcId": "aws-networking-vpc",
+    "InboundRules": [
+      {
+        "RuleNumber": 100,
+        "Type": "HTTP",
+        "Protocol": "TCP",
+        "Port": 80,
+        "Source": "0.0.0.0/0",
+        "Action": "Allow"
+      },
+      {
+        "RuleNumber": 200,
+        "Type": "SSH",
+        "Protocol": "TCP",
+        "Port": 22,
+        "Source": "0.0.0.0/0",
+        "Action": "Allow"
+      }
+    ],
+    "OutboundRules": [
+      {
+        "RuleNumber": 100,
+        "Type": "All Traffic",
+        "Protocol": "All",
+        "Port": "All",
+        "Destination": "0.0.0.0/0",
+        "Action": "Allow"
+      }
+    ]
+  }
+}
